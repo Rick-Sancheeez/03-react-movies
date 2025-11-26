@@ -1,5 +1,4 @@
 import axios from 'axios';
-import toast from 'react-hot-toast';
 
 import type {Movie} from '../types/movie'; 
 
@@ -22,14 +21,11 @@ const options = {
 
 
 export async function fetchMovies (query: string): Promise<MovieHTTPResponse> {
-    const response = await axios.get(url, {...options, params: {
+    const response = await axios.get<MovieHTTPResponse>(url, {...options, params: {
         query: query,
         include_adult: false
     }});
 
-    if(response.data.results.length === 0) {
-        toast('No movies found for your request.');
-    }
     return response.data;
 }
 
